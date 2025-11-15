@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm px-3">
+  <div class="container-fluid">
+
+    <button class="btn btn-primary me-2" routerLink="/home">
+      <i class="bi bi-megaphone"></i>
+    </button>
+
+    <div class="d-flex align-items-center flex-grow-1">
+      <div class="input-group w-50">
+        <span class="input-group-text bg-light">
+          <i class="bi bi-search"></i>
+        </span>
+        <input type="text" class="form-control" placeholder="Buscar..." [(ngModel)]="searchTerm">
+      </div>
+    </div>
+
+    <ul class="navbar-nav ms-auto d-flex align-items-center">
+      <li class="nav-item" *ngIf="isAuthenticated()">
+        <a class="nav-link" [routerLink]="['/books', getUsername()]">Mis libros</a>
+      </li>
+      <li class="nav-item" *ngIf="isAuthenticated()"><a class="nav-link" routerLink="/exchanges">Intercambios</a></li>
+      <li class="nav-item" *ngIf="isAuthenticated()"><a class="nav-link" routerLink="/profile">Perfil</a></li>
+
+      <li class="nav-item" *ngIf="isAuthenticated()">
+        <button class="btn btn-light" (click)="logout()">Cerrar Sesión</button>
+      </li>
+
+      <li class="nav-item" *ngIf="!isAuthenticated()">
+        <a class="btn btn-light me-2" routerLink="/auth/login">Iniciar Sesión</a>
+        <a class="btn btn-outline-primary" routerLink="register">Registrarse</a>
+      </li>
+
+      <li class="nav-item ms-3" *ngIf="isAuthenticated()">
+        <button class="btn btn-light position-relative">
+          <i class="bi bi-chat-dots"></i>
+        </button>
+      </li>
+      <li class="nav-item ms-2" *ngIf="isAuthenticated()">
+        <button class="btn btn-light position-relative">
+          <i class="bi bi-gear"></i>
+        </button>
+      </li>
+      <li class="nav-item ms-2" *ngIf="isAuthenticated()">
+        <button class="btn btn-light position-relative">
+          <i class="bi bi-bell"></i>
+          <span *ngIf="notifications > 0"
+            class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+        </button>
+      </li>
+
+      <!-- Avatar del Usuario -->
+      <li class="nav-item ms-2" *ngIf="isAuthenticated()">
+        <img src="https://social.webestica.com/assets/images/avatar/placeholder.jpg" class="rounded-circle border border-light" alt="User" width="40" height="40">
+      </li>
+    </ul>
+
+  </div>
+</nav>

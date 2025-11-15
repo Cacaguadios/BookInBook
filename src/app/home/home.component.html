@@ -1,0 +1,62 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <!-- Sidebar Izquierdo -->
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <div class="text-center">
+          <img src="https://social.webestica.com/assets/images/avatar/placeholder.jpg" class="rounded-circle" alt="User" width="100">
+          <h5 class="mt-2">{{ user.name }}</h5>
+          <p class="text-muted">{{ user.role }}</p>
+        </div>
+        <hr>
+        <ul class="list-group">
+          <li class="list-group-item">Libros Publicados: <strong>{{ user.books }}</strong></li>
+          <li class="list-group-item">Seguidores: <strong>{{ user.followers }}</strong></li>
+          <li class="list-group-item">Siguiendo: <strong>{{ user.following }}</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sección Principal (Feed de Libros) -->
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+
+      </div>
+
+      <!-- Lista de Publicaciones -->
+       <h1>Libros disponiles</h1>
+      <div class="mt-4" *ngFor="let book of books">
+        <div class="card shadow-sm p-3 mb-3">
+          <div class="d-flex align-items-center">
+            <img src="https://social.webestica.com/assets/images/avatar/placeholder.jpg" class="rounded-circle me-2" width="40">
+            <div>
+              <h6 class="mb-0">{{ book.titulo }}</h6>
+              <small class="text-muted">{{ book.autor }}</small>
+            </div>
+          </div>
+          <p class="mt-2">{{ book.descripcion }}</p>
+          <img *ngIf="book.imagen_url" [src]="book.imagen_url" class="w-100 rounded">
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Derecho (Sugerencias y Noticias) -->
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h6>Usuarios Recomendados</h6>
+        <ul class="list-unstyled">
+          <li class="d-flex align-items-center mb-2" *ngFor="let user of recommendedUsers">
+            <img src="https://social.webestica.com/assets/images/avatar/placeholder.jpg" class="rounded-circle me-2" width="40">
+            <div>
+              <h6 class="mb-0">{{ user.name }}</h6>
+              <small class="text-muted">{{ user.role }}</small>
+            </div>
+            <button class="btn btn-outline-primary ms-auto btn-sm">+</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
