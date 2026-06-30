@@ -1,59 +1,101 @@
-# Bookinbook
+# BookInBook
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.4.
+BookInBook es una aplicación web para intercambio de libros entre usuarios.
+Permite registrarse, iniciar sesión, publicar libros, ver detalles, gestionar
+intercambios y comunicarse dentro de la plataforma.
 
-## Development server
+## Tecnologías
 
-To start a local development server, run:
+- Angular 19
+- TypeScript
+- RxJS
+- Angular Router
+- Angular HttpClient + interceptor de autenticación
+- ngx-toastr para notificaciones
 
-```bash
-ng serve
+## Funcionalidades principales
+
+- Registro e inicio de sesión
+- Recuperación de contraseña
+- Feed/Home con contenido principal
+- Creación y gestión de libros
+- Vista de detalle de libro
+- Módulo de intercambios
+- Mensajería entre usuarios
+- Notificaciones
+- Ajustes de perfil y configuración
+
+## Requisitos
+
+- Node.js 18 o superior
+- npm 9 o superior
+- Backend disponible en local para autenticación y datos
+
+## Configuración de entorno
+
+Las variables de entorno se encuentran en `src/environments/environments.ts`:
+
+```ts
+export const environment = {
+	production: false,
+	apiUrl: 'http://127.0.0.1:8000/api',
+	wsUrl: 'ws://127.0.0.1:8000/ws'
+};
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Si tu backend corre en otra URL o puerto, actualiza esos valores.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Instalación
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Ejecución en desarrollo
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+La app estará disponible en:
 
-To build the project run:
-
-```bash
-ng build
+```text
+http://localhost:4200
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Rutas principales
 
-## Running unit tests
+- `/` o `/login`: inicio de sesión
+- `/register`: registro
+- `/home`: pantalla principal
+- `/misLibros`: gestión de libros del usuario
+- `/crearLibro`: publicación de libro
+- `/detallesLibro/:id`: detalle de un libro
+- `/intercambios`: seguimiento de intercambios
+- `/mensajes`: mensajería
+- `/notificaciones`: centro de notificaciones
+- `/ajustes`: ajustes de cuenta
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Scripts útiles
 
-```bash
-ng test
+- `npm start`: levanta el servidor de desarrollo
+- `npm test`: ejecuta pruebas unitarias
+- `npm run build`: genera build de producción
+
+## Estructura del proyecto
+
+```text
+src/
+	app/
+		components/       # Componentes reutilizables (ej: navbar)
+		pages/            # Vistas principales de la aplicación
+		services/         # Servicios de API y estado
+		interceptors/     # Interceptores HTTP (auth)
+	assets/             # Recursos estáticos (imágenes, iconos, js)
+	environments/       # Configuración por entorno
 ```
 
-## Running end-to-end tests
+## Estado del proyecto
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Proyecto en desarrollo activo. Se recomienda ejecutar backend y frontend en
+paralelo para probar todas las funcionalidades.
