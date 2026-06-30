@@ -1,0 +1,411 @@
+<header class="navbar-light fixed-top header-static bg-mode">
+  <app-navbar></app-navbar>
+</header>
+
+
+<main>
+
+  <div class="container">
+    <div class="row g-4">
+
+
+      <div class="col-lg-8 vstack gap-4">
+
+        <div class="card">
+
+          <div class="h-200px rounded-top" style="background-image:url(assets/images/05.jpg); background-position: center; background-size: cover; background-repeat: no-repeat;"></div>
+
+            <div class="card-body py-0">
+              <div class="d-sm-flex align-items-start text-center text-sm-start">
+                <div>
+
+                  <div class="avatar avatar-xxl mt-n5 mb-3">
+                    <img class="avatar-img rounded-circle border border-white border-3" [src]="user.imagen_url || 'assets/images/defaultImage.jpg'" alt="">
+                  </div>
+                </div>
+                <div class="ms-sm-4 mt-sm-3">
+
+                  <h1 class="mb-0 h5"> {{ user.username }} <i class="bi bi-patch-check-fill text-success small"></i></h1>
+                  <p>Conectado</p>
+                </div>
+
+                <div class="d-flex mt-3 justify-content-center ms-sm-auto">
+                  <button class="btn btn-danger-soft me-2" type="button"> <i class="bi bi-pencil-fill pe-1"></i> Editar perfil </button>
+                  <button class="btn btn-primary-soft me-2" type="button" routerLink="/crearLibro"> <i class="bi bi-pencil-fill pe-1"></i> Agregar libro </button>
+                  <div class="dropdown">
+
+                    <button class="icon-md btn btn-light" type="button" id="profileAction2" data-bs-toggle="dropdown" aria-expanded="false">
+                      <i class="bi bi-three-dots"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileAction2">
+                      <li><a class="dropdown-item" href="#"> <i class="bi bi-bookmark fa-fw pe-2"></i>Share profile in a message</a></li>
+                      <li><a class="dropdown-item" href="#"> <i class="bi bi-file-earmark-pdf fa-fw pe-2"></i>Save your profile to PDF</a></li>
+                      <li><a class="dropdown-item" href="#"> <i class="bi bi-lock fa-fw pe-2"></i>Lock profile</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="#"> <i class="bi bi-gear fa-fw pe-2"></i>Profile settings</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="list-inline mb-0 text-center text-sm-start mt-3 mt-sm-0">
+                <li class="list-inline-item"><i class="bi bi-briefcase me-1"></i> {{ user.email }}</li>
+                <li class="list-inline-item"><i class="bi bi-geo-alt me-1"></i> {{ user.full_name }} </li>
+                <li class="list-inline-item"><i class="bi bi-calendar2-plus me-1"></i> Unido Recientemente</li>
+              </ul>
+            </div>
+            <hr>
+            <!-- <div class="card-footer mt-3 pt-2 pb-0">
+              <ul class="nav nav-bottom-line align-items-center justify-content-center justify-content-md-start mb-0 border-0">
+                <li class="nav-item"> <a class="nav-link active" href="my-profile.html"> Posts </a> </li>
+                <li class="nav-item"> <a class="nav-link" href="my-profile-about.html"> About </a> </li>
+                <li class="nav-item"> <a class="nav-link" href="my-profile-connections.html"> Connections <span class="badge bg-success bg-opacity-10 text-success small"> 230</span> </a> </li>
+                <li class="nav-item"> <a class="nav-link" href="my-profile-media.html"> Media</a> </li>
+                <li class="nav-item"> <a class="nav-link" href="my-profile-videos.html"> Videos</a> </li>
+                <li class="nav-item"> <a class="nav-link" href="my-profile-events.html"> Events</a> </li>
+                <li class="nav-item"> <a class="nav-link" href="my-profile-activity.html"> Activity</a> </li>
+              </ul>
+            </div> -->
+          </div>
+
+          <div class="card" *ngFor="let book of books">
+
+            <div class="card-header border-0 pb-0">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+
+                  <div class="avatar avatar-story me-2">
+                    <a [routerLink]="['/detallesLibro', book._id]">
+                      <img class="avatar-img rounded-circle" src="assets/images/profile.png" alt="Perfil">
+                    </a>
+                  </div>
+
+                  <div>
+                    <div class="nav nav-divider">
+                      <h6 class="nav-item card-title mb-0">
+                        <a [routerLink]="['/detallesLibro', book._id]"> {{ book.titulo }} </a>
+                      </h6>
+                      <span class="nav-item small"> 2hr</span>
+                    </div>
+                    <p class="mb-0 small">
+                      <a [routerLink]="['/detallesLibro', book._id]" class="text-reset">{{ book.autor }}</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="dropdown">
+                  <a href="#" class="text-secondary btn btn-secondary-soft-hover py-1 px-2" id="cardFeedAction1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-three-dots"></i>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cardFeedAction1">
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-bookmark fa-fw pe-2"></i>Guardar publicación</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-person-x fa-fw pe-2"></i>Dejar de seguir</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-x-circle fa-fw pe-2"></i>Ocultar publicación</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-slash-circle fa-fw pe-2"></i>Bloquear</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-flag fa-fw pe-2"></i>Reportar publicación</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <p>{{ book.descripcion }}</p>
+
+              <a [routerLink]="['/detallesLibro', book._id]">
+                <img class="card-img img-fluid rounded mx-auto d-block mt-2 mb-3" [src]="book.imagen_url || 'assets/images/defaultImage.jpg'" [alt]="book.titulo" style="width: 500px; height: auto;">
+              </a>
+
+              <ul class="nav nav-stack py-3 small">
+                <li class="nav-item">
+                  <a class="nav-link active" href="#!"> <i class="bi bi-hand-thumbs-up-fill pe-1"></i>Liked (56)</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" [routerLink]="['/detallesLibro', book._id]">
+                    <i class="bi bi-chat-fill pe-1"></i>Comentarios (12)
+                  </a>
+                </li>
+
+                <li class="nav-item dropdown ms-sm-auto">
+                  <a class="nav-link mb-0" href="#" id="cardShareAction8" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-reply-fill flip-horizontal ps-1"></i>Compartir (3)
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cardShareAction8">
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-envelope fa-fw pe-2"></i>Enviar por mensaje directo</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-bookmark-check fa-fw pe-2"></i>Guardar </a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-link fa-fw pe-2"></i>Copiar enlace</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-share fa-fw pe-2"></i>Compartir vía...</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-pencil-square fa-fw pe-2"></i>Compartir en tu muro</a></li>
+                  </ul>
+                </li>
+              </ul>
+
+              <div class="d-flex mb-3">
+                <div class="avatar avatar-xs me-2">
+                  <a [routerLink]="['/detallesLibro', book._id]">
+                    <img class="avatar-img rounded-circle" src="assets/images/defaultImage.jpg" alt="avatar">
+                  </a>
+                </div>
+
+                <form class="position-relative w-100">
+                  <textarea class="form-control pe-4 bg-light" rows="1" placeholder="Añadir un comentario..."></textarea>
+                </form>
+              </div>
+            </div>
+
+            <div class="card-footer border-0 pt-0">
+              <a href="#!" role="button" class="btn btn-link btn-link-loader btn-sm text-secondary d-flex align-items-center" data-bs-toggle="button" aria-pressed="true">
+                <div class="spinner-dots me-2">
+                  <span class="spinner-dot"></span>
+                  <span class="spinner-dot"></span>
+                  <span class="spinner-dot"></span>
+                </div>
+                Cargar más comentarios
+              </a>
+            </div>
+          </div>
+
+
+
+          <!-- <div class="card">
+
+            <div class="border-bottom">
+              <p class="small mb-0 px-4 py-2"><i class="bi bi-heart-fill text-danger pe-1"></i>Sam Lanson likes this post</p>
+            </div>
+
+            <div class="card-header border-0 pb-0">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+
+                  <div class="avatar me-2">
+                    <a href="#"> <img class="avatar-img rounded-circle" src="assets/images/logo/13.svg" alt=""> </a>
+                  </div>
+
+                  <div>
+                    <h6 class="card-title mb-0"> <a href="#!"> Apple Education </a></h6>
+                    <p class="mb-0 small">9 November at 23:29</p>
+                  </div>
+                </div>
+
+                <a href="#" class="text-secondary btn btn-secondary-soft-hover py-1 px-2" id="cardShareAction5" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-three-dots"></i>
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cardShareAction5">
+                  <li><a class="dropdown-item" href="#"> <i class="bi bi-bookmark fa-fw pe-2"></i>Save post</a></li>
+                  <li><a class="dropdown-item" href="#"> <i class="bi bi-person-x fa-fw pe-2"></i>Unfollow lori ferguson </a></li>
+                  <li><a class="dropdown-item" href="#"> <i class="bi bi-x-circle fa-fw pe-2"></i>Hide post</a></li>
+                  <li><a class="dropdown-item" href="#"> <i class="bi bi-slash-circle fa-fw pe-2"></i>Block</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#"> <i class="bi bi-flag fa-fw pe-2"></i>Report post</a></li>
+                </ul>
+              </div>
+
+            </div>
+
+
+            <div class="card-body pb-0">
+              <p>Find out how you can save time in the classroom this year. Earn recognition while you learn new skills on iPad and Mac. Start  recognition your first Apple Teacher badge today!</p>
+
+              <ul class="nav nav-stack pb-2 small">
+                <li class="nav-item">
+                  <a class="nav-link active text-secondary" href="#!"> <i class="bi bi-heart-fill me-1 icon-xs bg-danger text-white rounded-circle"></i> Louis, Billy and 126 others </a>
+                </li>
+                <li class="nav-item ms-sm-auto">
+                  <a class="nav-link" href="#!"> <i class="bi bi-chat-fill pe-1"></i>Comments (12)</a>
+                </li>
+              </ul>
+
+            </div>
+
+            <div class="card-footer py-3">
+
+              <ul class="nav nav-fill nav-stack small">
+                <li class="nav-item">
+                  <a class="nav-link mb-0 active" href="#!"> <i class="bi bi-heart pe-1"></i>Liked (56)</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link mb-0" href="#!"> <i class="bi bi-chat-fill pe-1"></i>Comments (12)</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a href="#" class="nav-link mb-0" id="cardShareAction6" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-reply-fill flip-horizontal ps-1"></i>Share (3)
+                  </a>
+
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cardShareAction6">
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-envelope fa-fw pe-2"></i>Send via Direct Message</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-bookmark-check fa-fw pe-2"></i>Bookmark </a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-link fa-fw pe-2"></i>Copy link to post</a></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-share fa-fw pe-2"></i>Share post via …</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"> <i class="bi bi-pencil-square fa-fw pe-2"></i>Share to News Feed</a></li>
+                  </ul>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link mb-0" href="#!"> <i class="bi bi-send-fill pe-1"></i>Send</a>
+                </li>
+              </ul>
+
+            </div>
+          </div> -->
+
+      </div>
+
+
+      <div class="col-lg-4">
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-12">
+            <div class="card">
+              <div class="card-header border-0 pb-0">
+                <h5 class="card-title">Informacion</h5>
+              </div>
+
+              <div class="card-body position-relative pt-0">
+                <p>{{ user.description || "sin Informacion adicional" }} </p>
+
+                <ul class="list-unstyled mt-3 mb-0">
+                  <li class="mb-2"> <i class="bi bi-calendar-date fa-fw pe-1"></i> Fecha: <strong> October 20, 1990 </strong> </li>
+                  <li class="mb-2"> <i class="bi bi-heart fa-fw pe-1"></i> Status: <strong> {{ user.disabled }} </strong> </li>
+                  <li> <i class="bi bi-envelope fa-fw pe-1"></i> Email: <strong> {{ user.email }} </strong> </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+
+
+          <div class="col-md-6 col-lg-12">
+            <div class="card">
+              <div class="card-header d-sm-flex justify-content-between border-0">
+                <h5 class="card-title">Fotos</h5>
+
+              </div>
+              <div class="card-body position-relative pt-0">
+                <div class="row g-2">
+
+                  <div class="col-6">
+                    <a href="assets/images/albums/01.jpg" data-gallery="image-popup" data-glightbox="">
+                      <img class="rounded img-fluid" src="assets/images/albums/01.jpg" alt="">
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="col-md-6 col-lg-12">
+            <div class="card">
+
+              <div class="card-header d-sm-flex justify-content-between align-items-center border-0">
+                <h5 class="card-title">Usuarios <span class="badge bg-danger bg-opacity-10 text-danger">230</span></h5>
+
+              </div>
+
+              <div class="card-body position-relative pt-0" >
+                <div class="row g-3">
+
+                  <div class="col-6" *ngFor="let user of latestUsers">
+
+                    <div class="card shadow-none text-center h-100">
+
+                      <div class="card-body p-2 pb-0">
+                        <div class="avatar avatar-story avatar-xl">
+                          <a href="#!"><img class="avatar-img rounded-circle" [src]="user.image || 'assets/images/defaultImage.jpg'" alt=""></a>
+                        </div>
+                        <h6 class="card-title mb-1 mt-3"> <a href="#!">{{ user.username }} </a></h6>
+                        <p class="mb-0 small lh-sm">{{ user.email }}</p>
+                      </div>
+
+                      <div class="card-footer p-2 border-0">
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Send message"> <i class="bi bi-chat-left-text"></i> </button>
+                        <button class="btn btn-sm btn-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Remove friend"> <i class="bi bi-person-x"></i> </button>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+</main>
+
+
+<!-- Modal create Feed -->
+<!-- <div class="modal fade" id="modalCreateFeed" tabindex="-1" aria-labelledby="modalLabelCreateFeed" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabelCreateFeed">Create post</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+
+
+      <div class="modal-body">
+
+         <div class="d-flex mb-3">
+
+          <div class="avatar avatar-xs me-2">
+            <img class="avatar-img rounded-circle" src="assets/images/avatar/03.jpg" alt="">
+          </div>
+
+          <form class="w-100">
+            <textarea class="form-control pe-4 fs-3 lh-1 border-0" rows="4" placeholder="Share your thoughts..." autofocus></textarea>
+          </form>
+        </div>
+
+        <div class="hstack gap-2">
+          <a class="icon-md bg-success bg-opacity-10 text-success rounded-circle" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Photo"> <i class="bi bi-image-fill"></i> </a>
+          <a class="icon-md bg-info bg-opacity-10 text-info rounded-circle" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Video"> <i class="bi bi-camera-reels-fill"></i> </a>
+          <a class="icon-md bg-danger bg-opacity-10 text-danger rounded-circle" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Events"> <i class="bi bi-calendar2-event-fill"></i> </a>
+          <a class="icon-md bg-warning bg-opacity-10 text-warning rounded-circle" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Feeling/Activity"> <i class="bi bi-emoji-smile-fill"></i> </a>
+          <a class="icon-md bg-light text-secondary rounded-circle" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Check in"> <i class="bi bi-geo-alt-fill"></i> </a>
+          <a class="icon-md bg-primary bg-opacity-10 text-primary rounded-circle" href="#" data-bs-toggle="tooltip" data-bs-placement="top" title="Tag people on top"> <i class="bi bi-tag-fill"></i> </a>
+        </div>
+
+      </div>
+
+      <div class="modal-footer row justify-content-between">
+
+        <div class="col-lg-3">
+          <select class="form-select js-choice" data-position="top" data-search-enabled="false">
+            <option value="PB">Public</option>
+            <option value="PV">Friends</option>
+            <option value="PV">Only me</option>
+            <option value="PV">Custom</option>
+          </select>
+        </div>
+
+        <div class="col-lg-8 text-sm-end">
+          <button type="button" class="btn btn-danger-soft me-2"> <i class="bi bi-camera-video-fill pe-1"></i> Live video</button>
+          <button type="button" class="btn btn-success-soft">Post</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div> -->
+
+
+
+
+

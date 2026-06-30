@@ -1,0 +1,35 @@
+<main>
+  <div class="container">
+    <div class="row justify-content-center align-items-center vh-100 py-5">
+      <div class="col-sm-10 col-md-8 col-lg-7 col-xl-6 col-xxl-5">
+        <div class="card card-body text-center p-4 p-sm-5">
+          <h1 class="mb-2">Inicia sesión</h1>
+          <p class="mb-0">
+            No tienes cuenta?
+            <a routerLink="/register">Click aquí para registrarte</a> <!-- ✅ Corrige el enlace -->
+          </p>
+          <form class="mt-sm-4" (submit)="login()">
+            <div class="mb-3 input-group-lg">
+              <input type="email" class="form-control" placeholder="Enter email" [(ngModel)]="email" name="email" required>
+            </div>
+            <div class="mb-3 position-relative">
+              <div class="input-group input-group-lg">
+                <input class="form-control" type="password" [(ngModel)]="password" name="password" placeholder="Enter password" required>
+                <span class="input-group-text p-0">
+                  <i class="fa-solid fa-eye-slash cursor-pointer p-2 w-40px"></i>
+                </span>
+              </div>
+            </div>
+            <div class="mb-3 d-sm-flex justify-content-between">
+              <a routerLink="/forgot-password">Olvidaste la contraseña?</a> <!-- ✅ Corrige el enlace -->
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-lg btn-primary">Entrar</button>
+            </div>
+            <p class="mb-0 mt-3">©2024 <a target="_blank" href="https://www.webestica.com/">Boostrap</a> derechos reservados</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

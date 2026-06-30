@@ -1,0 +1,79 @@
+/* Estilos del Navbar */
+.navbar {
+  border-bottom: 2px solid #d4d4d4;
+}
+
+/* Botones de iconos */
+.icon-btn {
+  background-color: #f3f3f3;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.icon-btn i {
+  font-size: 18px;
+  color: white;
+}
+
+.icon-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Punto rojo en notificaciones */
+.badge-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: red;
+  border-radius: 50%;
+}
+
+/* Estilo de la imagen de perfil */
+.profile-img {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #ffc107; /* Color amarillo */
+}
+
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espaciado entre los íconos */
+}
+
+.navbar-nav .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-nav .nav-item .nav-link i {
+  font-size: 18px;
+  color: #333;
+}
+
+.navbar-nav .nav-item .avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+

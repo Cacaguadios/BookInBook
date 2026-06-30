@@ -1,0 +1,461 @@
+<header class="navbar-light fixed-top header-static bg-mode">
+  <app-navbar></app-navbar>
+</header>
+
+<main>
+
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-3">
+
+        <div class="d-flex align-items-center d-lg-none">
+          <button class="border-0 bg-transparent" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasSideNavbar" aria-controls="offcanvasSideNavbar">
+            <span class="btn btn-primary"><i class="fa-solid fa-sliders-h"></i></span>
+            <span class="h6 mb-0 fw-bold d-lg-none ms-2">My profile</span>
+          </button>
+        </div>
+
+        <nav class="navbar navbar-expand-lg mx-0">
+          <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSideNavbar">
+
+            <div class="offcanvas-header">
+              <button type="button" class="btn-close text-reset ms-auto" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body d-block px-2 px-lg-0">
+              <div class="card overflow-hidden">
+                <div class="h-50px"
+                  style="background-image:url(assets/images/bg/01.jpg); background-position: center; background-size: cover; background-repeat: no-repeat;">
+                </div>
+                <div class="card-body pt-0">
+                  <div class="text-center">
+                    <div class="avatar avatar-lg mt-n5 mb-3">
+                      <a href="/test/src/assets/images/defaultImage.jpg"><img
+                          class="avatar-img rounded border border-white border-3" src="assets/images/defaultImage.jpg"
+                          alt=""></a>
+                    </div>
+                    <h5 class="mb-0"> <a href="#!">{{ user.username }} </a> </h5>
+                    <small>{{ user.email }}</small>
+                    <p class="mt-3">{{ user.description || 'Sin descripción' }}</p>
+
+                    <!-- <div class="hstack gap-2 gap-xl-3 justify-content-center">
+											<div>
+												<h6 class="mb-0">256</h6>
+												<small>Post</small>
+											</div>
+											<div class="vr"></div>
+											<div>
+												<h6 class="mb-0">2.5K</h6>
+												<small>Followers</small>
+											</div>
+											<div class="vr"></div>
+											<div>
+												<h6 class="mb-0">365</h6>
+												<small>Following</small>
+											</div>
+										</div> -->
+                  </div>
+
+                  <hr>
+
+                  <ul class="nav nav-link-secondary flex-column fw-bold gap-2">
+                    <li class="nav-item">
+                      <a class="nav-link" href="my-profile.html"> <img class="me-2 h-20px fa-fw"
+                          src="assets/images/icon/home-outline-filled.svg" alt=""><span>Feed </span></a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="my-profile-connections.html"> <img class="me-2 h-20px fa-fw"
+                          src="assets/images/icon/person-outline-filled.svg" alt=""><span>Conversaciones </span></a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="notifications.html"> <img class="me-2 h-20px fa-fw"
+                          src="assets/images/icon/notification-outlined-filled.svg" alt=""><span>Notificaciones
+                        </span></a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="settings.html"> <img class="me-2 h-20px fa-fw"
+                          src="assets/images/icon/cog-outline-filled.svg" alt=""><span>Ajustes </span></a>
+                    </li>
+                  </ul>
+
+                </div>
+
+                <div class="card-footer text-center py-2">
+                  <a class="btn btn-link btn-sm" href="my-profile.html">Ver Perfil </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+      </div>
+
+
+      <div class="col-md-8 col-lg-6 vstack gap-4">
+
+        <div class="alert alert-success alert-dismissible fade show mb-0" role="alert">
+          <strong>Nueva notificacion:</strong> Ya hay un nuevo libro: "El principito"
+          <a href="event-details.html" class="btn btn-xs btn-success mt-2 mt-md-0 ms-md-4">Ver libro</a>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="card h-100">
+          <div class="card-header d-sm-flex align-items-center text-center justify-content-sm-between border-0 pb-0">
+            <h1 class="h4 card-title">Intercambios</h1>
+            <!-- <a class="btn btn-primary-soft" href="#" data-bs-toggle="modal" data-bs-target="#modalCreateEvents"> <i
+                class="fa-solid fa-plus pe-1"></i></a> -->
+          </div>
+
+          <div class="card-body">
+
+
+            <ul class="nav nav-tabs nav-bottom-line justify-content-center justify-content-md-start">
+              <li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-1">Disponibles </a> </li>
+              <!-- <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2">Historial</a> </li> -->
+              <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-3"> Peticiones </a> </li>
+              <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-4"> Solicitudes </a> </li>
+
+            </ul>
+
+            <div class="tab-content mb-0 pb-0">
+
+
+              <div class="tab-pane fade show active" id="tab-1">
+                <div class="row g-4">
+
+                  <div class="col-sm-6 col-xl-4" *ngFor="let book of books">
+                    <div class="card h-100">
+                      <div class="position-relative">
+                        <img class="img-fluid rounded-top img-fluid rounded mx-auto d-block mt-2 mb-3" style="width: 200px; height: 150px;" [src]="book.imagen_url || 'assets/images/defaultImage.jpg'" [alt]="book.titulo">
+                        <div class="badge bg-success text-white mt-2 me-2 position-absolute top-0 end-0">
+                          Disponible
+                        </div>
+                      </div>
+
+                      <div class="card-body position-relative pt-0">
+
+                        <a class="btn btn-xs btn-primary mt-n3">{{ book.categoria }}</a>
+                        <h6 class="mt-3">
+                          <a> {{ book.titulo }} </a>
+                        </h6>
+
+                        <p class="mb-0 small">
+                          <i class="bi bi-person pe-1"></i> Autor: {{ book.autor }}
+                        </p>
+                        <p class="small">
+                          <i class="bi bi-calendar-check pe-1"></i> Subido: {{ book.fecha_subida || 'Recientemente' }}
+                        </p>
+
+                        <p class="small">
+                          <i class="bi bi-geo-alt pe-1"></i> Dueño: {{ book.dueno }}
+                        </p>
+
+                        <div class="d-flex mt-3 justify-content-between">
+                          <div class="w-100">
+                            <input type="checkbox" class="btn-check d-block" [id]="'interesado-' + book._id">
+                            <label class="btn btn-sm btn-outline-success d-block" (click)="onInterestedClick(book)">
+                              <i class="fa-solid fa-thumbs-up me-1"></i> Estoy interesado
+                            </label>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+
+
+              <div class="tab-pane fade" id="tab-2">
+                <div class="row g-4">
+                  <div class="col-sm-6 col-xl-4">
+                    <!-- Event item START -->
+                    <div class="card h-100">
+                      <div class="position-relative">
+                        <img class="img-fluid rounded-top" src="assets/images/events/04.jpg" alt="">
+                      </div>
+                      <!-- Card body START -->
+                      <div class="card-body position-relative pt-0">
+                        <!-- Tag -->
+                        <a class="btn btn-xs btn-primary mt-n3" href="event-details.html">Live show</a>
+                        <h6 class="mt-3"> <a href="event-details.html"> America 50th anniversary </a> </h6>
+                        <!-- Date time -->
+                        <p class="mb-0 small"> <i class="bi bi-calendar-check pe-1"></i> Fri, Oct 05, 2022 at 1:00 AM
+                        </p>
+                        <p class="small"> <i class="bi bi-geo-alt pe-1"></i> Miami </p>
+                        <!-- Avatar group START -->
+                        <ul class="avatar-group list-unstyled align-items-center mb-0">
+                          <li class="avatar avatar-xs">
+                            <img class="avatar-img rounded-circle" src="assets/images/avatar/06.jpg" alt="avatar">
+                          </li>
+                          <li class="avatar avatar-xs">
+                            <img class="avatar-img rounded-circle" src="assets/images/avatar/02.jpg" alt="avatar">
+                          </li>
+                          <li class="avatar avatar-xs">
+                            <img class="avatar-img rounded-circle" src="assets/images/avatar/04.jpg" alt="avatar">
+                          </li>
+                          <li class="avatar avatar-xs">
+                            <div class="avatar-img rounded-circle bg-primary"><span
+                                class="smaller text-white position-absolute top-50 start-50 translate-middle">+20</span>
+                            </div>
+                          </li>
+                          <li class="ms-3">
+                            <small> are attending</small>
+                          </li>
+                        </ul>
+                        <!-- Avatar group END -->
+                        <!-- Button -->
+                        <div class="d-flex mt-3 justify-content-between">
+                          <!-- Interested button -->
+                          <div class="w-100">
+                            <input type="checkbox" class="btn-check d-block" id="Interested6" checked>
+                            <label class="btn btn-sm btn-outline-success d-block" for="Interested6"><i
+                                class="fa-solid fa-thumbs-up me-1"></i> Interested</label>
+                          </div>
+                          <div class="dropdown ms-3">
+                            <a href="#" class="btn btn-sm btn-primary-soft" id="eventActionShare6"
+                              data-bs-toggle="dropdown" aria-expanded="false">
+                              <i class="bi bi-share-fill"></i>
+                            </a>
+                            <!-- Dropdown menu -->
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="eventActionShare6">
+                              <li><a class="dropdown-item" href="#"> <i class="bi bi-envelope fa-fw pe-1"></i> Send via
+                                  Direct Message</a></li>
+                              <li><a class="dropdown-item" href="#"> <i class="bi bi-bookmark-check fa-fw pe-1"></i>
+                                  Share to News Feed </a></li>
+                              <li><a class="dropdown-item" href="#"> <i class="bi bi-people fa-fw pe-1"></i> Share to a
+                                  group</a></li>
+                              <li><a class="dropdown-item" href="#"> <i class="bi bi-share fa-fw pe-1"></i> Share post
+                                  via …</a></li>
+                              <li>
+                                <hr class="dropdown-divider">
+                              </li>
+                              <li><a class="dropdown-item" href="#"> <i class="bi bi-person fa-fw pe-1"></i> Share on a
+                                  friend's profile</a></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Card body END -->
+                    </div>
+                    <!-- Event item END -->
+                  </div>
+
+                </div>
+              </div>
+
+
+              <div class="tab-pane fade" id="tab-3">
+
+                <!-- 🔸 Formulario para crear una solicitud de intercambio -->
+                <div *ngIf="selectedBook" class="card p-3 mb-4">
+                  <h5>Solicitar intercambio por:</h5>
+                  <img [src]="selectedBook.imagen_url || 'assets/images/defaultImage.jpg'" width="150" class="mb-2" alt="Libro">
+                  <p><strong>Título:</strong> {{ selectedBook.titulo }}</p>
+                  <p><strong>Dueño:</strong> {{ selectedBook.dueno }}</p>
+
+                  <div class="form-group mt-3">
+                    <label for="libroOfrecido">Selecciona un libro para ofrecer:</label>
+                    <select [(ngModel)]="libroOfrecidoSeleccionado" id="libroOfrecido" class="form-select">
+                      <option value="" disabled selected>-- Selecciona tu libro --</option>
+                      <option *ngFor="let book of userBooks" [value]="book.titulo">{{ book.titulo }}</option>
+                    </select>
+                  </div>
+
+                  <button class="btn btn-success mt-3" (click)="enviarPeticion()">Enviar Solicitud</button>
+                </div>
+
+                <!-- 🔸 Historial de peticiones enviadas -->
+                <div *ngIf="exchangeRequests.length > 0" class="mt-5">
+                  <h5 class="mb-4">Tus peticiones enviadas:</h5>
+                  <div class="row g-4">
+                    <div class="col-sm-6 col-xl-4" *ngFor="let petition of exchangeRequests">
+                      <div class="card h-100">
+                        <div class="position-relative">
+                          <img class="img-fluid rounded-top" [src]="petition.imagen_libro_solicitado || 'assets/images/defaultImage.jpg'" alt="Libro solicitado">
+                          <div class="badge mt-2 me-2 position-absolute top-0 end-0"
+                               [ngClass]="{
+                                 'bg-success': petition.estado === 'aceptado',
+                                 'bg-warning': petition.estado === 'pendiente',
+                                 'bg-danger': petition.estado === 'rechazado'
+                               }">
+                            {{ petition.estado | titlecase }}
+                          </div>
+                        </div>
+
+                        <div class="card-body position-relative pt-0">
+                          <h6 class="mt-3"><strong>Libro solicitado:</strong> {{ petition.libro_solicitado }}</h6>
+                          <p class="small"><strong>Dueño:</strong> {{ petition.dueno_libro_solicitado }}</p>
+                          <hr>
+                          <h6><strong>Tu libro ofrecido:</strong> {{ petition.libro_ofrecido }}</h6>
+                          <p class="small mb-1"><i class="bi bi-calendar pe-1"></i> Fecha de solicitud: {{ petition.fecha | date:'medium' }}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mensaje si no hay historial ni libro seleccionado -->
+                <div *ngIf="exchangeRequests.length === 0 && !selectedBook" class="text-center mt-4">
+                  <p>No tienes peticiones enviadas por el momento.</p>
+                </div>
+
+              </div>
+
+
+
+              <div class="tab-pane fade" id="tab-4">
+                <h5 *ngIf="receivedRequests.length > 0" class="mb-4">Solicitudes recibidas:</h5>
+                <div class="row g-4" *ngIf="receivedRequests.length > 0">
+                  <div class="col-sm-6 col-xl-4" *ngFor="let req of receivedRequests">
+                    <div class="card h-100">
+                      <div class="position-relative">
+                        <img class="img-fluid rounded-top" [src]="req.imagen_libro_ofrecido || 'assets/images/defaultImage.jpg'" alt="Libro ofrecido">
+                        <div class="badge mt-2 me-2 position-absolute top-0 end-0"
+                          [ngClass]="{
+                            'bg-success': req.estado === 'aceptado',
+                            'bg-warning': req.estado === 'pendiente',
+                            'bg-danger': req.estado === 'rechazado'
+                          }">
+                          {{ req.estado | titlecase }}
+                        </div>
+                      </div>
+                      <div class="card-body pt-0">
+                        <h6 class="mt-3"><strong>Libro que te solicitan:</strong> {{ req.libro_solicitado }}</h6>
+                        <p><strong>Ofrecen a cambio:</strong> {{ req.libro_ofrecido }}</p>
+                        <p><strong>Solicitante:</strong> {{ req.solicitante }}</p>
+                        <div *ngIf="req.estado === 'pendiente'" class="mt-3 d-flex gap-2">
+                          <button class="btn btn-success w-50" (click)="acceptRequest(req._id)">Aceptar</button>
+                          <button class="btn btn-danger w-50" (click)="rejectRequest(req._id)">Rechazar</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="receivedRequests.length === 0" class="text-center mt-4">
+                  <p>No tienes solicitudes de intercambio por el momento.</p>
+                </div>
+              </div>
+
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+</main>
+
+
+<!-- Modal-->
+<div class="modal fade" id="modalCreateEvents" tabindex="-1" aria-labelledby="modalLabelCreateEvents"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabelCreateEvents">Create event</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form class="row g-4">
+
+          <div class="col-12">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" placeholder="Event name here">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="2" placeholder="Ex: topics, schedule, etc."></textarea>
+          </div>
+
+          <div class="col-sm-4">
+            <label class="form-label">Date</label>
+            <input type="text" class="form-control flatpickr" placeholder="Select date">
+          </div>
+
+          <div class="col-sm-4">
+            <label class="form-label">Time</label>
+            <input type="text" class="form-control flatpickr" data-enableTime="true" data-noCalendar="true"
+              placeholder="Select time">
+          </div>
+
+          <div class="col-sm-4">
+            <label class="form-label">Duration</label>
+            <input type="text" class="form-control" placeholder="1hr 23m">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control" placeholder="Logansport, IN 46947">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Add guests</label>
+            <input type="email" class="form-control" placeholder="Guest email">
+          </div>
+
+          <div class="col-12 mt-3">
+            <ul class="avatar-group list-unstyled align-items-center mb-0">
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/01.jpg" alt="avatar">
+              </li>
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/02.jpg" alt="avatar">
+              </li>
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/03.jpg" alt="avatar">
+              </li>
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/04.jpg" alt="avatar">
+              </li>
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/05.jpg" alt="avatar">
+              </li>
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/06.jpg" alt="avatar">
+              </li>
+              <li class="avatar avatar-xs">
+                <img class="avatar-img rounded-circle" src="assets/images/avatar/07.jpg" alt="avatar">
+              </li>
+              <li class="ms-3">
+                <small> +50 </small>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload attachment</label>
+            <div class="dropzone dropzone-default card shadow-none" data-dropzone='{"maxFiles":2}'>
+              <div class="dz-message">
+                <i class="bi bi-file-earmark-text display-3"></i>
+                <p>Drop presentation and document here or click to upload.</p>
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-soft me-2" data-bs-dismiss="modal"> Cancel</button>
+        <button type="button" class="btn btn-success-soft">Create now</button>
+      </div>
+    </div>
+  </div>
+</div>
+

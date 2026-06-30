@@ -1,0 +1,82 @@
+<header class="navbar-light fixed-top header-static bg-mode">
+  <app-navbar></app-navbar>
+</header>
+
+<main>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8 mx-auto">
+        <div class="card">
+          <div class="card-header py-3 border-0 d-flex align-items-center justify-content-between">
+            <h1 class="h5 mb-0">
+              Notificaciones
+              <span class="badge bg-danger" *ngIf="unreadCount > 0">
+                {{ unreadCount }}
+              </span>
+            </h1>
+
+            <div class="dropdown">
+              <a  class="text-secondary btn btn-secondary-soft-hover py-1 px-2" id="cardNotiAction" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-three-dots"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cardNotiAction">
+                <li>
+                  <a class="dropdown-item" (click)="markAllAsRead()">
+                    <i class="bi bi-check-lg fa-fw pe-2"></i>Visto todas
+                  </a>
+                </li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-bell-slash fa-fw pe-2"></i>Notificaciones</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-bell fa-fw pe-2"></i>Correo de notificaciones</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-body p-2">
+            <ul class="list-unstyled">
+
+              <li *ngFor="let noti of notifications">
+                <div
+                  class="rounded d-sm-flex border-0 mb-1 p-3 position-relative"
+                  [ngClass]="{ 'badge-unread': !noti.read }"
+                  (click)="goToChat(noti.from_user)"
+                  style="cursor: pointer"
+                >
+                  <div class="avatar text-center">
+                    <div class="avatar-img rounded-circle bg-success">
+                      <span class="text-white position-absolute top-50 start-50 translate-middle fw-bold">
+                        {{ noti.initials }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="mx-sm-3 my-2 my-sm-0 w-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="me-2 text-truncate w-75">Nuevo mensaje de {{ noti.from }}</span>
+                      <small class="text-muted text-nowrap">{{ noti.timestamp | date:'shortTime' }}</small>
+                    </div>
+                    <div class="text-muted text-truncate" style="max-width: 100%;">
+                      {{ noti.message }}
+                    </div>
+
+                  </div>
+                </div>
+              </li>
+
+
+            </ul>
+          </div>
+
+          <div class="card-footer border-0 py-3 text-center position-relative d-grid pt-0">
+            <a href="#!" role="button" class="btn btn-loader btn-primary-soft" data-bs-toggle="button" aria-pressed="true">
+              <span class="load-text"> Leer más notificaciones </span>
+              <div class="load-icon">
+                <div class="spinner-grow spinner-grow-sm" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

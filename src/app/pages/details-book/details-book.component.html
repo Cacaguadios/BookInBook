@@ -1,0 +1,150 @@
+
+<header class="navbar-light fixed-top header-static bg-mode">
+	<app-navbar></app-navbar>
+</header>
+
+<!-- <main>
+
+  <div>
+
+    <div class="container" *ngIf="book">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="card card-body">
+            <img class="card-img rounded" [src]="book.imagen_url || 'assets/images/defaultImage.jpg'" alt="Imagen del libro">
+            <div class="mb-3">
+              <label class="form-label">Actualizar Imagen</label>
+              <input type="file" class="form-control" (change)="onFileSelected($event)">
+            </div>
+
+            <div class="text-end">
+              <button class="btn btn-secondary" (click)="uploadImage()">Subir Imagen</button>
+            </div>
+
+
+            <div class="d-flex align-items-center justify-content-between my-3">
+              <div class="d-flex align-items-center">
+                <div>
+                  <h6 class="nav-item card-title mb-0">{{ book.autor }}</h6>
+                  <div class="mb-3">
+                    <label class="form-label">Categoría</label>
+                    <select class="form-select" [(ngModel)]="book.categoria">
+                      <option value="Ficción">Ficción</option>
+                      <option value="Ciencia">Ciencia</option>
+                      <option value="Tecnología">Tecnología</option>
+                      <option value="Educación">Educación</option>
+                      <option value="Historia">Historia</option>
+                      <option value="Otros">Otros</option>
+                    </select>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <h1 class="h4">
+              <input type="text" class="form-control" [(ngModel)]="book.titulo">
+            </h1>
+
+            <p>
+              <textarea class="form-control" rows="3" [(ngModel)]="book.descripcion"></textarea>
+            </p>
+
+            <div class="text-end">
+              <button class="btn btn-primary" (click)="updateBook()">Actualizar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+   </div>
+
+
+</main> -->
+
+<main>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8 mx-auto">
+        <div class="vstack gap-4">
+
+          <div class="card card-body">
+            <div>
+              <button class="btn btn-primary" routerLink="/misLibros" routerLinkActive="active">Regresar</button>
+            </div>
+            <hr>
+            <img class="rounded img-thumbnail" [src]="book.imagen_url || 'assets/images/defaultImage.jpg'" alt="Imagen del libro {{ book.titulo }}">
+
+            <div class="mt-4">
+              <a href="#" class="badge bg-danger bg-opacity-10 text-danger mb-2 fw-bold">Detalles del libro</a>
+
+              <h1 class="mb-2 h3">
+                <input type="text" class="form-control" [(ngModel)]="book.titulo" placeholder="Título del libro">
+              </h1>
+
+              <ul class="nav nav-stack gap-3 align-items-center mb-4">
+                <li class="nav-item">
+                  <div class="nav-link">
+                    Autor: <a href="#" class="text-reset btn-link">{{ book.autor }}</a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <i class="bi bi-calendar-date pe-1"></i>{{ book.fecha_publicacion || 'Sin fecha' }}
+                </li>
+                <li class="nav-item">
+                  <i class="bi bi-clock pe-1"></i>Última actualización: {{ book.fecha_actualizacion || 'No disponible' }}
+                </li>
+              </ul>
+
+              <p class="mt-4">
+                <textarea class="form-control" rows="4" [(ngModel)]="book.descripcion" placeholder="Descripción del libro"></textarea>
+              </p>
+
+              <h4 class="mt-4">Categoría y Actualización de Imagen</h4>
+
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <label class="form-label">Categoría</label>
+                  <select class="form-select" [(ngModel)]="book.categoria">
+                    <option value="Ficción">Ficción</option>
+                    <option value="Ciencia">Ciencia</option>
+                    <option value="Tecnología">Tecnología</option>
+                    <option value="Educación">Educación</option>
+                    <option value="Historia">Historia</option>
+                    <option value="Otros">Otros</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Actualizar Imagen</label>
+                  <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+                  <div class="text-end mt-2">
+                    <button class="btn btn-secondary" (click)="uploadImage()">Subir Imagen</button>
+                  </div>
+                </div>
+              </div>
+
+              <figure class="bg-light rounded p-3 p-sm-4 my-4">
+                <blockquote class="blockquote">
+                  <p>Edita los datos y haz clic en actualizar para guardar los cambios.</p>
+                </blockquote>
+                <figcaption class="blockquote-footer mb-0">
+                  Panel de Administración
+                </figcaption>
+              </figure>
+
+              <div class="text-end d-flex justify-content-end gap-2">
+                <button class="btn btn-danger" (click)="deleteBook()">Eliminar libro</button>
+                <button class="btn btn-primary" (click)="updateBook()">Actualizar libro</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+

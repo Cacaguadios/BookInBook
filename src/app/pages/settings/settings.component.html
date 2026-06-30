@@ -1,0 +1,393 @@
+<header class="navbar-light fixed-top header-static bg-mode">
+  <app-navbar></app-navbar>
+</header>
+
+
+<main>
+
+  <div class="container">
+    <div class="row">
+
+
+      <div class="col-lg-3">
+
+        <div class="d-flex align-items-center mb-4 d-lg-none">
+          <button class="border-0 bg-transparent" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+            <span class="btn btn-primary"><i class="fa-solid fa-sliders-h"></i></span>
+            <span class="h6 mb-0 fw-bold d-lg-none ms-2">Settings</span>
+          </button>
+        </div>
+
+
+        <nav class="navbar navbar-light navbar-expand-lg mx-0">
+          <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar">
+
+            <div class="offcanvas-header">
+              <button type="button" class="btn-close text-reset ms-auto" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+            </div>
+
+
+            <div class="offcanvas-body p-0">
+
+              <div class="card w-100">
+
+                <div class="card-body">
+
+
+                  <ul class="nav nav-tabs nav-pills nav-pills-soft flex-column fw-bold gap-2 border-0">
+                    <li class="nav-item" data-bs-dismiss="offcanvas">
+                      <a class="nav-link d-flex mb-0 active" href="#nav-setting-tab-1" data-bs-toggle="tab"> <img
+                          class="me-2 h-20px fa-fw" src="assets/images/icon/person-outline-filled.svg"
+                          alt=""><span>Account </span></a>
+                    </li>
+                    <!-- <li class="nav-item" data-bs-dismiss="offcanvas">
+                    <a class="nav-link d-flex mb-0" href="#nav-setting-tab-2" data-bs-toggle="tab"> <img class="me-2 h-20px fa-fw" src="assets/images/icon/notification-outlined-filled.svg" alt=""><span>Notification </span></a>
+                  </li>
+                  <li class="nav-item" data-bs-dismiss="offcanvas">
+                    <a class="nav-link d-flex mb-0" href="#nav-setting-tab-6" data-bs-toggle="tab"> <img class="me-2 h-20px fa-fw" src="assets/images/icon/trash-var-outline-filled.svg" alt=""><span>Close account </span></a>
+                  </li> -->
+                  </ul>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </nav>
+      </div>
+
+
+      <div class="col-lg-6 vstack gap-4">
+
+        <div class="tab-content py-0 mb-0">
+
+
+          <div class="tab-pane show active fade" id="nav-setting-tab-1">
+
+            <!-- Card: Configuración de cuenta -->
+            <div class="card mb-4" [@fadeInSlide]>
+              <div class="card-header border-0 pb-0">
+                <h1 class="h5 card-title">Configuración de la cuenta</h1>
+                <p class="mb-0">Administra tu información personal a continuación.</p>
+              </div>
+
+              <div class="card-body">
+                <form class="row g-3" [formGroup]="profileForm" (ngSubmit)="onSaveProfile()">
+
+                  <div class="col-sm-6 col-lg-4">
+                    <label class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" formControlName="full_name"
+                      placeholder="Tu nombre completo">
+                  </div>
+
+                  <div class="col-sm-6 col-lg-4">
+                    <label class="form-label">Nombre de usuario</label>
+                    <input type="text" class="form-control" formControlName="username" placeholder="Usuario">
+                  </div>
+
+                  <div class="col-sm-6 col-lg-4">
+                    <label class="form-label">Número de teléfono</label>
+                    <input type="text" class="form-control" formControlName="phone_number" placeholder="Teléfono">
+                  </div>
+
+                  <div class="col-sm-6 col-lg-6">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" formControlName="email"
+                      placeholder="Tu correo electrónico">
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">Descripción</label>
+                    <textarea class="form-control" rows="4" formControlName="description"
+                      placeholder="Cuéntanos algo sobre ti (máx. 300 caracteres)"></textarea>
+                    <small>Límite de 300 caracteres</small>
+                  </div>
+
+                  <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-sm btn-primary mb-0"
+                      [disabled]="!profileForm.valid || isSavingProfile">
+                      <span *ngIf="!isSavingProfile">Guardar cambios</span>
+                      <span *ngIf="isSavingProfile" class="spinner-border spinner-border-sm" role="status"
+                        aria-hidden="true"></span>
+                    </button>
+
+                  </div>
+                </form>
+                <div class="col-12">
+                  <label class="form-label">Foto de perfil</label>
+                  <input type="file" class="form-control" (change)="onFileSelected($event)">
+                  <div *ngIf="avatarPreview">
+                    <img [src]="avatarPreview" alt="Vista previa" class="mt-2 rounded" style="max-width: 150px;">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Card: Cambiar contraseña -->
+            <div class="card" [@fadeInSlide]>
+              <div class="card-header border-0 pb-0">
+                <h5 class="card-title">Cambiar contraseña</h5>
+                <p class="mb-0">Actualiza tu contraseña de forma segura.</p>
+              </div>
+
+              <div class="card-body">
+                <form class="row g-3" [formGroup]="passwordForm" (ngSubmit)="onChangePassword()">
+
+                  <div class="col-12">
+                    <label class="form-label">Contraseña actual</label>
+                    <input type="password" class="form-control" formControlName="current_password"
+                      placeholder="Contraseña actual">
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">Nueva contraseña</label>
+                    <div class="input-group">
+                      <input class="form-control" type="password" id="psw-input" formControlName="new_password"
+                        placeholder="Nueva contraseña">
+                      <span class="input-group-text p-0">
+                        <i class="fa-solid fa-eye-slash cursor-pointer p-2 w-40px"></i>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">Confirmar nueva contraseña</label>
+                    <input type="password" class="form-control" formControlName="confirm_password"
+                      placeholder="Confirmar nueva contraseña">
+                  </div>
+
+                  <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary mb-0"
+                      [disabled]="!passwordForm.valid || isChangingPassword">
+                      <span *ngIf="!isChangingPassword">Actualizar contraseña</span>
+                      <span *ngIf="isChangingPassword" class="spinner-border spinner-border-sm" role="status"
+                        aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="tab-pane fade" id="nav-setting-tab-2">
+            <!-- Notification START -->
+            <div class="card">
+              <!-- Card header START -->
+              <div class="card-header border-0 pb-0">
+                <h5 class="card-title">Notification</h5>
+                <p class="mb-0">Tried law yet style child. The bore of true of no be deal. Frequently sufficient to be
+                  unaffected. The furnished she concluded depending procuring concealed. </p>
+              </div>
+              <!-- Card header START -->
+              <!-- Card body START -->
+              <div class="card-body pb-0">
+                <!-- Notification START -->
+                <ul class="list-group list-group-flush">
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Likes and Comments</h6>
+                      <p class="small mb-0">Joy say painful removed reached end.</p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked" checked>
+                    </div>
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Reply to My comments</h6>
+                      <p class="small mb-0">Ask a quick six seven offer see among.</p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked2"
+                        checked>
+                    </div>
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Subscriptions</h6>
+                      <p class="small mb-0">Preference any astonished unreserved Mrs.</p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked3">
+                    </div>
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Birthdays</h6>
+                      <p class="small mb-0">Contented he gentleman agreeable do be</p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked4">
+                    </div>
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Events</h6>
+                      <p class="small mb-0">Fulfilled direction use continually.</p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked5"
+                        checked>
+                    </div>
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item px-0 py-3">
+                    <!-- Accordion START -->
+                    <div class="accordion accordion-flush border-0" id="emailNotifications">
+                      <!-- Accordion item -->
+                      <div class="accordion-item bg-transparent">
+                        <h2 class="accordion-header" id="flush-headingOne">
+                          <a href="#!" class="accordion-button mb-0 p-0 collapsed bg-transparent shadow-none"
+                            data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false"
+                            aria-controls="flush-collapseOne">
+                            <span>
+                              <span class="mb-0 h6 d-block">Email notifications</span>
+                              <small class="small mb-0 text-secondary">As hastened oh produced prospect. </small>
+                            </span>
+                          </a>
+                        </h2>
+                        <div id="flush-collapseOne" class="accordion-collapse collapse"
+                          aria-labelledby="flush-headingOne" data-bs-parent="#emailNotifications">
+                          <div class="accordion-body p-0 pt-3">
+                            <!-- Notification list item -->
+                            <div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="NotiSwitchCheckChecked6"
+                                checked>
+                              <label class="form-check-label" for="NotiSwitchCheckChecked6">
+                                Product emails
+                              </label>
+                            </div>
+                            <!-- Notification list item -->
+                            <div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="NotiSwitchCheckChecke7">
+                              <label class="form-check-label" for="NotiSwitchCheckChecke7">
+                                Feedback emails
+                              </label>
+                            </div>
+                            <hr>
+                            <div class="mt-3">
+                              <h6>Email frequency</h6>
+                              <!-- Notification list item -->
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="NotiRadio" id="NotiRadio1">
+                                <label class="form-check-label" for="NotiRadio1">
+                                  Daily
+                                </label>
+                              </div>
+                              <!-- Notification list item -->
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="NotiRadio" id="NotiRadio2" checked>
+                                <label class="form-check-label" for="NotiRadio2">
+                                  Weekly
+                                </label>
+                              </div>
+                              <!-- Notification list item -->
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="NotiRadio" id="NotiRadio3">
+                                <label class="form-check-label" for="NotiRadio3">
+                                  Periodically
+                                </label>
+                              </div>
+                              <!-- Notification list item -->
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="NotiRadio" id="NotiRadio4" checked>
+                                <label class="form-check-label" for="NotiRadio4">
+                                  Off
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Accordion END -->
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Push notifications</h6>
+                      <p class="small mb-0">Rendered six say his striking confined. </p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked8"
+                        checked>
+                    </div>
+                  </li>
+                  <!-- Notification list item -->
+                  <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
+                    <div class="me-2">
+                      <h6 class="mb-0">Weekly account summary <span class="badge bg-primary smaller"> Pro only</span>
+                      </h6>
+                      <p class="small mb-0">Rendered six say his striking confined. </p>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="NotiSwitchCheckChecked9"
+                        disabled>
+                    </div>
+                  </li>
+                </ul>
+                <!-- Notification END -->
+
+              </div>
+              <!-- Card body END -->
+              <!-- Button save -->
+              <div class="card-footer pt-0 text-end border-0">
+                <button type="submit" class="btn btn-sm btn-primary mb-0">Save changes</button>
+              </div>
+            </div>
+            <!-- Notification END -->
+          </div>
+
+
+          <div class="tab-pane fade" id="nav-setting-tab-6">
+            <!-- Card START -->
+            <div class="card">
+              <!-- Card header START -->
+              <div class="card-header border-0 pb-0">
+                <h5 class="card-title">Delete account</h5>
+                <p class="mb-0">He moonlights difficult engrossed it, sportsmen. Interested has all Devonshire
+                  difficulty gay assistance joy. Unaffected at ye of compliment alteration to.</p>
+              </div>
+              <!-- Card header START -->
+              <!-- Card body START -->
+              <div class="card-body">
+                <!-- Delete START -->
+                <h6>Before you go...</h6>
+                <ul>
+                  <li>Take a backup of your data <a href="#">Here</a> </li>
+                  <li>If you delete your account, you will lose your all data.</li>
+                </ul>
+                <div class="form-check form-check-md my-4">
+                  <input class="form-check-input" type="checkbox" value="" id="deleteaccountCheck">
+                  <label class="form-check-label" for="deleteaccountCheck">Yes, I'd like to delete my account</label>
+                </div>
+                <a href="#" class="btn btn-success-soft btn-sm mb-2 mb-sm-0">Keep my account</a>
+                <a href="#" class="btn btn-danger btn-sm mb-0">Delete my account</a>
+                <!-- Delete END -->
+              </div>
+              <!-- Card body END -->
+            </div>
+            <!-- Card END -->
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+</main>
