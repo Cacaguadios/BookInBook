@@ -1,0 +1,64 @@
+/* Estilos para home.component.css */
+
+h1{
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 24px;
+}
+/* Contenedor principal */
+.container-fluid {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Estilos generales para tarjetas */
+.card {
+  border-radius: 10px;
+  border: none;
+}
+
+/* Estilo para imágenes de usuario */
+img.rounded-circle {
+  border: 2px solid #ddd;
+}
+
+/* Sidebar Izquierdo */
+.col-md-3 .card {
+  background: #fff;
+}
+
+/* Feed - Entrada de publicación */
+input.form-control {
+  border-radius: 20px;
+  padding: 10px;
+}
+
+/* Botones de publicación */
+.btn {
+  border-radius: 20px;
+}
+
+/* Publicaciones */
+.card.shadow-sm {
+  background: #fff;
+}
+
+.card img.w-100 {
+  border-radius: 10px;
+}
+
+/* Sidebar Derecho */
+.col-md-3 .card {
+  background: #f9f9f9;
+}
+
+/* Usuarios recomendados */
+ul.list-unstyled li {
+  cursor: pointer;
+  transition: background 0.3s;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+ul.list-unstyled li:hover {
+  background: #f0f0f0;
+}
